@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PulseForge Fitness</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Syne:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <div class="ambient ambient-one"></div>
+      <div class="ambient ambient-two"></div>
+      <div class="ambient-grid"></div>
+
+      <header class="hero">
+        <div class="hero-copy reveal">
+          <p class="eyebrow">Fitness Planner</p>
+          <h1>Log in, tell us your level, and train with a plan built for today.</h1>
+          <p class="hero-text">
+            PulseForge turns your body stats and target muscle into a focused workout
+            dashboard with guidance, session intensity, and recovery notes.
+          </p>
+          <div class="hero-stats">
+            <div class="stat-card">
+              <span>Adaptive</span>
+              <strong>Workout chart</strong>
+            </div>
+            <div class="stat-card">
+              <span>Fast entry</span>
+              <strong>Email or mobile login</strong>
+            </div>
+            <div class="stat-card">
+              <span>Daily focus</span>
+              <strong>Choose your target muscle</strong>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="app-grid">
+        <section class="panel glass reveal" id="auth-panel">
+          <div class="panel-heading">
+            <p class="section-tag">Step 1</p>
+            <h2>Login</h2>
+            <p>Use your email address or mobile number to begin your training session.</p>
+          </div>
+
+          <form id="login-form" class="form-grid">
+            <label>
+              <span>Email or mobile number</span>
+              <input
+                type="text"
+                id="login-input"
+                name="identity"
+                placeholder="name@email.com or 9876543210"
+                required
+              />
+            </label>
+
+            <label>
+              <span>Password</span>
+              <input
+                type="password"
+                id="password-input"
+                name="password"
+                placeholder="Enter password"
+                required
+              />
+            </label>
+
+            <button type="submit" class="primary-btn">Enter Dashboard</button>
+          </form>
+          <p class="helper-text">
+            Demo mode only: credentials are saved locally in your browser for this prototype.
+          </p>
+        </section>
+
+        <section class="panel glass reveal hidden" id="profile-panel">
+          <div class="panel-heading">
+            <p class="section-tag">Step 2</p>
+            <h2>Informations</h2>
+            <p>Tell us about your body and current strength level so we can shape your workout.</p>
+          </div>
+
+          <form id="profile-form" class="form-grid">
+            <label>
+              <span>Name</span>
+              <input type="text" id="name" name="name" placeholder="Your name" required />
+            </label>
+
+            <div class="split-fields">
+              <label>
+                <span>Weight (kg)</span>
+                <input type="number" id="weight" name="weight" min="30" max="300" required />
+              </label>
+              <label>
+                <span>Age</span>
+                <input type="number" id="age" name="age" min="12" max="80" required />
+              </label>
+            </div>
+
+            <div class="split-fields">
+              <label>
+                <span>Height (cm)</span>
+                <input type="number" id="height" name="height" min="120" max="240" required />
+              </label>
+              <label>
+                <span>Strength level</span>
+                <select id="strength" name="strength" required>
+                  <option value="">Select level</option>
+                  <option value="beginner">Beginner</option>
+                  <option value="intermediate">Intermediate</option>
+                  <option value="advanced">Advanced</option>
+                </select>
+              </label>
+            </div>
+
+            <label>
+              <span>Which muscle are you targeting today?</span>
+              <select id="target-muscle" name="target-muscle" required>
+                <option value="">Choose a muscle group</option>
+                <option value="chest">Chest</option>
+                <option value="back">Back</option>
+                <option value="legs">Legs</option>
+                <option value="shoulders">Shoulders</option>
+                <option value="arms">Arms</option>
+                <option value="core">Core</option>
+                <option value="full body">Full Body</option>
+              </select>
+            </label>
+
+            <button type="submit" class="primary-btn">Build My Workout Chart</button>
+          </form>
+        </section>
+
+        <section class="panel glass dashboard hidden" id="dashboard-panel">
+          <div class="dashboard-head">
+            <div>
+              <p class="section-tag">Step 3</p>
+              <h2 id="welcome-title">Dashboard</h2>
+              <p id="dashboard-subtitle">
+                Your personalized session will appear here after you complete the info tab.
+              </p>
+            </div>
+            <div class="dashboard-actions">
+              <button id="edit-profile-btn" class="ghost-btn" type="button">Edit Info</button>
+              <button id="logout-btn" class="toggle-btn" type="button">Logout</button>
+            </div>
+          </div>
+
+          <div class="dashboard-metrics">
+            <article class="metric-card accent-card">
+              <span>Target today</span>
+              <strong id="target-output">-</strong>
+              <small id="intensity-output">Intensity level: -</small>
+            </article>
+            <article class="metric-card">
+              <span>Estimated BMI</span>
+              <strong id="bmi-output">-</strong>
+              <small>Calculated from your height and weight</small>
+            </article>
+            <article class="metric-card">
+              <span>Session length</span>
+              <strong id="duration-output">-</strong>
+              <small>Warm-up + main set + cool down</small>
+            </article>
+          </div>
+
+          <div class="chart-layout">
+            <article class="chart-card">
+              <div class="chart-heading">
+                <h3>Workout Chart</h3>
+                <p>Reps and sets are tailored to your level and focus area.</p>
+              </div>
+              <div id="workout-chart" class="workout-chart"></div>
+            </article>
+
+            <article class="chart-card">
+              <div class="chart-heading">
+                <h3>Coach Notes</h3>
+                <p>Simple cues to keep the workout effective and safe.</p>
+              </div>
+              <ul id="coach-notes" class="notes-list"></ul>
+            </article>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
